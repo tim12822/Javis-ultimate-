@@ -39,6 +39,7 @@
     <nav class="tabs panel" aria-label="Main navigation">
       <button class="tab active" data-tab="overview">Overview</button>
       <button class="tab" data-tab="education">Education AI</button>
+      <button class="tab" data-tab="tutor">AI Tutor</button>
       <button class="tab" data-tab="trading">Paper Trading</button>
       <button class="tab" data-tab="memory">Progress</button>
       <button class="tab" data-tab="settings">System</button>
@@ -115,6 +116,36 @@
           <div><b>04</b><span><strong>Repeat</strong><small>Return to difficult topics after a break to check long-term understanding.</small></span></div>
         </div>
       </article>
+    </section>
+
+
+    <section id="tutor" class="view">
+      <div class="section-heading"><div><p class="eyebrow">BUILD 002 // EDUCATION INTELLIGENCE</p><h2>J.A.R.V.I.S. AI Tutor</h2></div><span class="chip warn" id="ai-connection-status">BACKEND NOT CONNECTED</span></div>
+      <div class="notice"><strong>Learning mode.</strong> J.A.R.V.I.S. explains concepts, asks practice questions and helps you understand mistakes. It should support your own learning, not complete graded work dishonestly.</div>
+      <div class="two-col align-start">
+        <article class="panel card">
+          <p class="eyebrow">PERSONAL TUTOR</p><h3>Talk to J.A.R.V.I.S.</h3>
+          <div id="chat-log" class="chat-log" aria-live="polite">
+            <div class="chat-message assistant"><strong>J.A.R.V.I.S.</strong><p>Good day. I am ready to help you understand a topic. Choose a subject and tell me what you are learning.</p></div>
+          </div>
+          <label for="tutor-subject">Subject</label>
+          <select id="tutor-subject"><option>Mathematics</option><option>English</option><option>German</option><option>Spanish</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Geography</option><option>History / Civics</option><option>General study skills</option></select>
+          <label for="tutor-input">Your message</label>
+          <textarea id="tutor-input" rows="3" maxlength="2000" placeholder="Explain photosynthesis to me in simple steps..."></textarea>
+          <div class="row"><button id="tutor-send" class="btn primary grow">Send to J.A.R.V.I.S.</button><button id="tutor-clear" class="btn ghost">Clear chat</button></div>
+          <p class="hint">The chat needs the secure cloud backend to be deployed and configured. No API key belongs in this page.</p>
+        </article>
+        <article class="panel card">
+          <p class="eyebrow">ADAPTIVE LEARNING</p><h3>Quick knowledge check</h3>
+          <p class="muted">Use this short self-check to turn a topic into a focused practice goal.</p>
+          <label for="diagnostic-topic">Topic you are studying</label><input id="diagnostic-topic" maxlength="80" placeholder="e.g. linear equations">
+          <label for="diagnostic-level">How confident are you?</label>
+          <select id="diagnostic-level"><option value="1">1 — I need to start from the basics</option><option value="2">2 — I understand some parts</option><option value="3">3 — I can solve standard questions</option><option value="4">4 — I can explain it to someone else</option></select>
+          <button id="diagnostic-save" class="btn primary full">Save learning goal</button>
+          <div class="divider"></div>
+          <h4>My next learning goal</h4><div id="diagnostic-result" class="empty-state">No goal saved in this session yet.</div>
+        </article>
+      </div>
     </section>
 
     <section id="trading" class="view">

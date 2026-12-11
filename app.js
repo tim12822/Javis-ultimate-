@@ -171,6 +171,77 @@
     state=structuredClone(initial);save();toast("Local data cleared.");
   });
   window.addEventListener("resize",()=>{if(document.getElementById("trading").classList.contains("active"))drawChart();});
+
+  // Build 002: AI Tutor client. The API key is kept on the server, never in this file.
+  const tutorLog = document.getElementById("chat-log");
+  const tutorInput = document.getElementById("tutor-input");
+  const tutorSend = document.getElementById("tutor-send");
+  const tutorSubject = document.getElementById("tutor-subject");
+  let tutorMessages = [];
+  function addChatMessage(role, text, pending=false) {
+    const node = document.createElement("div");
+    node.className = "chat-message " + role + (pending ? " pending" : "");
+    const name = document.createElement("strong");
+    name.textContent = role === "user" ? "YOU" : "J.A.R.V.I.S.";
+    const body = document.createElement("p");
+    body.textContent = text;
+    node.append(name, body); tutorLog.appendChild(node); tutorLog.scrollTop = tutorLog.scrollHeight;
+    return node;
+  }
+  async function sendTutorMessage() {
+    const message = tutorInput.value.trim();
+    if (!message) { toast("Write a message first."); return; }
+    if (message.length > 2000) { toast("Please keep your message under 2,000 characters."); return; }
+    tutorMessages.push({ role: "user", content: message });
+    addChatMessage("user", message);
+    tutorInput.value = ""; tutorSend.disabled = true; tutorSend.textContent = "Thinking...";
+    const pending = addChatMessage("assistant", "Processing your learning question...", true);
+    try {
+      const response = await fetch("/api/tutor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject: tutorSubject.value, messages: tutorMessages.slice(-10) })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The secure tutor service is not configured yet.");
+      const answer = String(data.reply || "").trim();
+      if (!answer) throw new Error("The tutor returned an empty response.");
+      pending.remove();
+      tutorMessages.push({ role: "assistant", content: answer });
+      addChatMessage("assistant", answer);
+    } catch (error) {
+      pending.remove();
+      const messageText = error.message.includes("Failed to fetch")
+        ? "I cannot reach the secure AI backend yet. Build 002 must be deployed with its server-side API configuration."
+        : error.message;
+      addChatMessage("assistant", messageText);
+    } finally {
+      tutorSend.disabled = false; tutorSend.textContent = "Send to J.A.R.V.I.S.";
+    }
+  }
+  if (tutorSend) tutorSend.addEventListener("click", sendTutorMessage);
+  if (tutorInput) tutorInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendTutorMessage(); }
+  });
+  document.getElementById("tutor-clear")?.addEventListener("click", () => {
+    tutorMessages = [];
+    tutorLog.innerHTML = "";
+    addChatMessage("assistant", "Chat cleared. What would you like to learn next?");
+  });
+  document.getElementById("diagnostic-save")?.addEventListener("click", () => {
+    const topic = document.getElementById("diagnostic-topic").value.trim();
+    const level = Number(document.getElementById("diagnostic-level").value);
+    if (!topic) { toast("Enter a topic first."); return; }
+    const labels = ["Start with the basics", "Review key ideas and examples", "Practise standard questions", "Try explaining it and solving harder problems"];
+    const result = { subject: tutorSubject.value, topic, confidence: level, date: new Date().toISOString() };
+    state.assessments.unshift({ ...result, answer: "Build 002 learning goal", confidence: level });
+    state.sessions.unshift({ subject: result.subject, topic, date: result.date });
+    save();
+    document.getElementById("diagnostic-result").textContent = `${topic}: ${labels[level-1]}. Saved to your learning profile.`;
+    document.getElementById("diagnostic-topic").value = "";
+    toast("Learning goal saved.");
+  });
+
   renderAll();updateMarket();setInterval(updateMarket,5000);
   if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
 })();

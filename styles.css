@@ -12,3 +12,14 @@ label{display:block;font-size:11px;color:#b5cce0;margin:13px 0 6px}input,select,
 footer{display:flex;justify-content:space-between;gap:10px;color:#55738d;font:600 9px Rajdhani,sans-serif;letter-spacing:1px;padding:24px 4px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#d9f6ff;color:#04213a;padding:11px 17px;border-radius:8px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 10px 30px #0008;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){.hero{min-height:260px}.hero-reactor{width:130px;transform:scale(.75);margin-right:-25px}.stats-grid{grid-template-columns:repeat(2,1fr)}.two-col,.trading-grid{grid-template-columns:1fr}.section-heading h2{font-size:25px}.topic-row{grid-template-columns:1fr 1.3fr auto}}
 @media(max-width:480px){.shell{width:calc(100% - 20px);margin-top:12px}.topbar{height:64px;padding:0 13px}.top-status{font-size:8px}.hero{padding:23px 18px}.hero-reactor{position:absolute;right:-25px;opacity:.35}.hero-copy{max-width:100%}.hero h1{font-size:43px}.hero-copy>.muted{max-width:80%}.tabs{margin:12px 0 17px}.tab{padding:10px 12px}.card{padding:16px}.stats-grid{gap:8px}.stat{padding:13px}.stat strong{font-size:26px}footer{flex-direction:column}.topic-row{grid-template-columns:1fr auto}.topic-row .bar{grid-column:1/-1;grid-row:2}.section-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Build 002 — AI Tutor */
+.chat-log{height:300px;overflow:auto;background:rgba(3,16,29,.72);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chat-message{max-width:95%;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message p{margin:5px 0 0}.chat-message strong{font:700 10px Rajdhani,sans-serif;letter-spacing:1px;color:var(--cyan)}
+.chat-message.assistant{align-self:flex-start;background:rgba(20,65,99,.58);border:1px solid var(--line)}
+.chat-message.user{align-self:flex-end;background:rgba(13,111,164,.25);border:1px solid rgba(105,208,255,.25)}
+.chat-message.user strong{color:#c5edff}
+.chat-message.pending{opacity:.7;font-style:italic}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
