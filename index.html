@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06172d">
+  <meta name="description" content="J.A.R.V.I.S. Ultimate — personal learning and paper-trading simulator.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>J.A.R.V.I.S. Ultimate</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="JARVIS home">
+      <div class="reactor small"><span></span></div>
+      <div><strong>J.A.R.V.I.S.</strong><small>PERSONAL INTELLIGENCE SYSTEM</small></div>
+    </a>
+    <div class="top-status"><span class="pulse"></span><span id="system-status">LOCAL SYSTEM ONLINE</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">STARK SYSTEMS // BUILD 001</p>
+        <h1>Good day.<br><span>How can I assist?</span></h1>
+        <p class="muted">Your learning command centre is ready. Trading tools are restricted to a virtual paper-trading simulation.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-go="education">Open Education AI</button>
+          <button class="btn ghost" data-go="trading">Open Paper Trading</button>
+        </div>
+      </div>
+      <div class="hero-reactor">
+        <div class="reactor"><span></span><i></i></div>
+        <div class="orbit-label label-one">LEARNING</div><div class="orbit-label label-two">ANALYSIS</div>
+      </div>
+    </section>
+
+    <nav class="tabs panel" aria-label="Main navigation">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="education">Education AI</button>
+      <button class="tab" data-tab="trading">Paper Trading</button>
+      <button class="tab" data-tab="memory">Progress</button>
+      <button class="tab" data-tab="settings">System</button>
+    </nav>
+
+    <section id="overview" class="view active">
+      <div class="section-heading"><div><p class="eyebrow">COMMAND OVERVIEW</p><h2>System dashboard</h2></div><span class="chip">BUILD 001</span></div>
+      <div class="stats-grid">
+        <article class="stat panel"><span class="stat-icon">◎</span><small>Study sessions</small><strong id="stat-sessions">0</strong><em>Saved on this device</em></article>
+        <article class="stat panel"><span class="stat-icon">◇</span><small>Topics assessed</small><strong id="stat-topics">0</strong><em>Across your subjects</em></article>
+        <article class="stat panel"><span class="stat-icon">▤</span><small>Paper trades</small><strong id="stat-trades">0</strong><em>Virtual only</em></article>
+        <article class="stat panel"><span class="stat-icon">◈</span><small>Virtual balance</small><strong id="stat-balance">$10,000</strong><em>Simulation account</em></article>
+      </div>
+      <div class="two-col">
+        <article class="panel card">
+          <div class="card-title"><div><p class="eyebrow">PRIORITY 01</p><h3>Education AI</h3></div><span class="icon-orb">✦</span></div>
+          <p class="muted">Practise a topic, check your understanding and identify areas that need more work.</p>
+          <button class="btn primary full" data-go="education">Start a learning session</button>
+        </article>
+        <article class="panel card">
+          <div class="card-title"><div><p class="eyebrow">PRIORITY 02</p><h3>Trading lab</h3></div><span class="icon-orb">⌁</span></div>
+          <p class="muted">Explore a fictional market and practise risk-aware decisions using virtual funds only.</p>
+          <button class="btn ghost full" data-go="trading">Enter simulation</button>
+        </article>
+      </div>
+      <article class="panel card">
+        <div class="card-title"><div><p class="eyebrow">SYSTEM MESSAGE</p><h3>What this prototype can do</h3></div><span class="chip good">READY</span></div>
+        <div class="feature-list">
+          <div><b>01</b><span><strong>Learning diagnostics</strong><small>Short quizzes create a topic-by-topic progress snapshot.</small></span></div>
+          <div><b>02</b><span><strong>Study practice</strong><small>Build a personal study queue and save learning sessions.</small></span></div>
+          <div><b>03</b><span><strong>Paper trading</strong><small>Buy and sell fictional assets with a virtual balance; no broker connection.</small></span></div>
+          <div><b>04</b><span><strong>Local memory</strong><small>Your prototype data stays in this browser unless you export it.</small></span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" class="view">
+      <div class="section-heading"><div><p class="eyebrow">PRIORITY 01 // EDUCATION AI</p><h2>Learning intelligence</h2></div><span class="chip good">ACTIVE MODULE</span></div>
+      <div class="two-col align-start">
+        <article class="panel card">
+          <p class="eyebrow">KNOWLEDGE DIAGNOSTIC</p><h3>Find what you know</h3>
+          <p class="muted">Choose a subject and answer a short practice question. Your result helps identify what to revise next.</p>
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option>Mathematics</option><option>English</option><option>German</option><option>Spanish</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Geography</option><option>History / Civics</option>
+          </select>
+          <label for="topic">Topic</label><input id="topic" maxlength="70" placeholder="e.g. linear equations">
+          <label for="answer">Your answer / explanation</label>
+          <textarea id="answer" rows="4" placeholder="Explain the idea in your own words..."></textarea>
+          <div class="row"><button id="save-assessment" class="btn primary">Save self-assessment</button><button id="clear-assessment" class="btn ghost">Clear</button></div>
+          <p class="hint">This first build records your self-rating. It does not claim to grade answers automatically.</p>
+        </article>
+        <article class="panel card">
+          <p class="eyebrow">STUDY SESSION</p><h3>Build a study task</h3>
+          <label for="study-task">What do you need to learn?</label>
+          <input id="study-task" maxlength="100" placeholder="e.g. practise the past tense">
+          <label for="difficulty">How confident do you feel?</label>
+          <select id="difficulty"><option value="1">Not confident yet</option><option value="2">A little confident</option><option value="3" selected>Mostly confident</option><option value="4">Very confident</option></select>
+          <button id="add-study" class="btn primary full">Add to my study queue</button>
+          <div class="divider"></div>
+          <h4>My study queue</h4><div id="study-queue" class="queue empty-state">No study tasks yet.</div>
+        </article>
+      </div>
+      <article class="panel card">
+        <div class="card-title"><div><p class="eyebrow">LEARNING PROFILE</p><h3>Topics to revisit</h3></div><span class="chip">PERSONAL MEMORY</span></div>
+        <div id="topic-list" class="topic-list empty-state">Save a self-assessment to begin building your learning profile.</div>
+      </article>
+      <article class="panel card">
+        <p class="eyebrow">STUDY METHOD</p><h3>How J.A.R.V.I.S. helps you learn</h3>
+        <div class="feature-list">
+          <div><b>01</b><span><strong>Explain</strong><small>Ask for a simple explanation, an example and then a harder example.</small></span></div>
+          <div><b>02</b><span><strong>Practise</strong><small>Try a question without looking at the solution first.</small></span></div>
+          <div><b>03</b><span><strong>Reflect</strong><small>Record what was confusing and what you can now explain.</small></span></div>
+          <div><b>04</b><span><strong>Repeat</strong><small>Return to difficult topics after a break to check long-term understanding.</small></span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="trading" class="view">
+      <div class="section-heading"><div><p class="eyebrow">PRIORITY 02 // TRADING LAB</p><h2>Paper trading simulator</h2></div><span class="chip warn">VIRTUAL FUNDS ONLY</span></div>
+      <div class="notice"><strong>Simulation only.</strong> Prices below are fictional and randomly change in this browser. This module is not connected to TradingView, a broker, or real market data. It cannot place real orders.</div>
+      <div class="trading-grid">
+        <article class="panel card">
+          <div class="card-title"><div><p class="eyebrow">FICTIONAL MARKET</p><h3 id="asset-name">ORBIT / USD</h3></div><span class="chip good">SIMULATED</span></div>
+          <div class="price-line"><strong id="asset-price">$125.00</strong><span id="asset-change" class="positive">+0.00%</span></div>
+          <div class="chart-wrap"><canvas id="market-chart" aria-label="Fictional simulated price chart"></canvas></div>
+          <div class="row between"><small class="muted">Simulated price history</small><small class="muted">Not live data</small></div>
+          <div class="row market-controls"><button class="btn ghost asset-btn active" data-asset="ORBIT">ORBIT</button><button class="btn ghost asset-btn" data-asset="NOVA">NOVA</button><button class="btn ghost asset-btn" data-asset="PULSE">PULSE</button></div>
+        </article>
+        <article class="panel card">
+          <p class="eyebrow">SIMULATION ACCOUNT</p><h3>Virtual portfolio</h3>
+          <small class="muted">Available virtual cash</small><div class="balance" id="cash-balance">$10,000.00</div>
+          <div class="portfolio-row"><span>Asset units held</span><strong id="units-held">0.0000</strong></div>
+          <div class="portfolio-row"><span>Position value</span><strong id="position-value">$0.00</strong></div>
+          <div class="portfolio-row"><span>Unrealised P/L</span><strong id="unrealised">$0.00</strong></div>
+          <div class="divider"></div>
+          <label for="trade-amount">Virtual amount (USD)</label><input id="trade-amount" type="number" min="1" step="1" value="100">
+          <div class="row"><button id="paper-buy" class="btn primary grow">Simulate buy</button><button id="paper-sell" class="btn danger grow">Simulate sell</button></div>
+          <p class="hint">The simulator rejects orders larger than your virtual cash or holdings.</p>
+        </article>
+      </div>
+      <article class="panel card">
+        <div class="card-title"><div><p class="eyebrow">ACTIVITY LOG</p><h3>Simulated trades</h3></div><button id="reset-paper" class="btn tiny ghost">Reset simulation</button></div>
+        <div id="trade-history" class="queue empty-state">No simulated trades yet.</div>
+      </article>
+    </section>
+
+    <section id="memory" class="view">
+      <div class="section-heading"><div><p class="eyebrow">PERSONAL MEMORY</p><h2>Your progress</h2></div><span class="chip">ON THIS DEVICE</span></div>
+      <div class="two-col">
+        <article class="panel card"><p class="eyebrow">EDUCATION</p><h3>Learning history</h3><div id="memory-learning" class="queue empty-state">No learning records yet.</div></article>
+        <article class="panel card"><p class="eyebrow">TRADING</p><h3>Simulation summary</h3><div id="memory-trading" class="queue empty-state">No simulated trades yet.</div></article>
+      </div>
+      <article class="panel card"><p class="eyebrow">DATA CONTROL</p><h3>Your data belongs to you</h3><p class="muted">Export a backup as a JSON file or clear the data stored by this prototype in this browser.</p><div class="row"><button id="export-data" class="btn primary">Export my data</button><button id="clear-data" class="btn danger">Clear local data</button></div></article>
+    </section>
+
+    <section id="settings" class="view">
+      <div class="section-heading"><div><p class="eyebrow">SYSTEM CONFIGURATION</p><h2>System settings</h2></div><span class="chip good">LOCAL MODE</span></div>
+      <article class="panel card">
+        <h3>Build information</h3>
+        <div class="portfolio-row"><span>Application</span><strong>J.A.R.V.I.S. Ultimate</strong></div>
+        <div class="portfolio-row"><span>Build</span><strong>001</strong></div>
+        <div class="portfolio-row"><span>Language</span><strong>English</strong></div>
+        <div class="portfolio-row"><span>Storage</span><strong>Browser local storage</strong></div>
+        <div class="portfolio-row"><span>Trading connection</span><strong>None — simulation only</strong></div>
+        <div class="portfolio-row"><span>AI API connection</span><strong>Not configured</strong></div>
+      </article>
+      <article class="panel card"><h3>Next development modules</h3><div class="feature-list">
+        <div><b>02</b><span><strong>Education AI v0.2</strong><small>Guided quizzes, question banks, image/document input and adaptive practice.</small></span></div>
+        <div><b>03</b><span><strong>Secure AI backend</strong><small>Server-side model connection. Never place API keys in front-end code.</small></span></div>
+        <div><b>04</b><span><strong>Trading research lab</strong><small>Historical strategy testing and risk education, still separate from live accounts.</small></span></div>
+      </div></article>
+    </section>
+    <footer><span>J.A.R.V.I.S. ULTIMATE // BUILD 001</span><span>Designed for iPad · Local prototype</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
